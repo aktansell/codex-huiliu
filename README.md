@@ -2,9 +2,9 @@
 
 在一个窗口里查看多个 Codex 账号的 **5 小时和每周剩余额度**，选好账号后再切换。沿用当前 Windows 用户的本地项目和设置，无需为每个账号另建环境。
 
-**[下载 Windows 版 1.0](https://github.com/aktansell/codex-huiliu/releases/download/v1.0/Codex-Huiliu-1.0-Windows.zip)**　·　[版本说明](https://github.com/aktansell/codex-huiliu/releases/tag/v1.0)　·　[反馈问题](https://github.com/aktansell/codex-huiliu/issues)
+**[下载 Windows 版 1.1](https://github.com/aktansell/codex-huiliu/releases/download/v1.1/Codex-Huiliu-1.1-Windows.zip)**　·　[版本说明](https://github.com/aktansell/codex-huiliu/releases/tag/v1.1)　·　[反馈问题](https://github.com/aktansell/codex-huiliu/issues)
 
-适用于 Windows 10 / 11 和 .NET Framework 4.8。第三方独立工具，与 OpenAI 无隶属关系。
+适用于 Windows 10 / 11 x64，内置 .NET 10 运行时，无需预装 .NET。第三方独立工具，与 OpenAI 无隶属关系。
 
 | 浅色模式 | 深色模式 |
 | :---: | :---: |
@@ -41,8 +41,8 @@
 程序未签名。可在下载目录打开 PowerShell，执行以下命令并核对结果。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Codex-Huiliu-1.0-Windows.zip
+Get-FileHash -Algorithm SHA256 .\Codex-Huiliu-1.1-Windows.zip
 ```
 
-`7386597B92E7D830B9D4C603D6E38C3198E05240C9AFAD051249BFC472FED769`
+`66A07EFDEE03DC8366DB5A20D8ACCE5FB2FBA2B33E76F80F616743234889837A`
 
