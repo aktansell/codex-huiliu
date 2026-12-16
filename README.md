@@ -1,8 +1,8 @@
 # Codex汇流
 
-在一个窗口里查看多个 Codex 账号的 **5 小时和每周剩余额度**，选好账号后再切换。沿用当前 Windows 用户的本地项目和设置，无需为每个账号另建环境。
+在一个窗口里查看多个 Codex 账号的 **Plus 有效期、5 小时和每周剩余额度**，选好账号后再切换。沿用当前 Windows 用户的本地项目和设置，无需为每个账号另建环境。
 
-**[下载 Windows 版 1.1](https://github.com/aktansell/codex-huiliu/releases/download/v1.1/Codex-Huiliu-1.1-Windows.zip)**　·　[版本说明](https://github.com/aktansell/codex-huiliu/releases/tag/v1.1)　·　[反馈问题](https://github.com/aktansell/codex-huiliu/issues)
+**[下载 Windows 版 1.2](https://github.com/aktansell/codex-huiliu/releases/download/v1.2/Codex-Huiliu-1.2-Windows.zip)**　·　[版本说明](https://github.com/aktansell/codex-huiliu/releases/tag/v1.2)　·　[反馈问题](https://github.com/aktansell/codex-huiliu/issues)
 
 适用于 Windows 10 / 11 x64，内置 .NET 10 运行时，无需预装 .NET。第三方独立工具，与 OpenAI 无隶属关系。
 
@@ -10,7 +10,14 @@
 | :---: | :---: |
 | ![浅色模式下的账号与剩余额度](light.png) | ![深色模式下的账号与剩余额度](dark.png) |
 
-两张截图均使用模拟账号和示例额度。
+截图中的账号、日期和额度均为演示数据。
+
+## 1.2 新增 Plus 有效期
+
+- 头像右下角显示当前订阅周期的有效日期。悬停查看年份、剩余天数和日期来源。7 天内到期显示橙色，当天或已过期显示红色。
+- 日期来自本机已登录账号的套餐信息，可能滞后。显示「未知」时可点角标补录，清除手动记录即可恢复自动显示。点击角标不会触发账号切换。
+- 续费后请核对订阅平台账单。手动日期仅保存在本机。公开版沿用已有网络环境，不指定代理软件、安装路径或端口。
+- 从 1.1 升级时先退出汇流，再解压 1.2。原有账号与备注可以继续使用。
 
 ## 第一次使用
 
@@ -41,8 +48,8 @@
 程序未签名。可在下载目录打开 PowerShell，执行以下命令并核对结果。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Codex-Huiliu-1.1-Windows.zip
+Get-FileHash -Algorithm SHA256 .\Codex-Huiliu-1.2-Windows.zip
 ```
 
-`66A07EFDEE03DC8366DB5A20D8ACCE5FB2FBA2B33E76F80F616743234889837A`
+`C50F3F54EE6821E4BA699235DAA045E55D1AD0526F1366D6C222556F347B75CE`
 
