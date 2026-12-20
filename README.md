@@ -4,6 +4,8 @@
 
 **[下载 Windows x64 版](https://github.com/aktansell/codex-huiliu/releases/download/v1.3/Codex-Huiliu-1.3-Windows.zip)**　·　[1.3 版本说明](https://github.com/aktansell/codex-huiliu/releases/tag/v1.3)　·　[历史版本](https://github.com/aktansell/codex-huiliu/releases)　·　[反馈问题](https://github.com/aktansell/codex-huiliu/issues)
 
+> 若安全软件询问是否信任汇流，请先核对下载来源和压缩包的 SHA-256。无法确认时，请暂停运行。
+
 Windows 10 / 11 x64 · 内置 .NET 10 · 需要官方 Codex 桌面版。第三方工具，与 OpenAI 无隶属关系。
 
 | 浅色 · 每周优先，再看 5 小时 | 深色 · 按 5 小时余量排序 |
