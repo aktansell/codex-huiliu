@@ -1,4 +1,4 @@
-<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
+<p align="center"><a href="README.md">Simplified Chinese</a> · <strong>English</strong></p>
 
 <p align="center">
 <a href="assets/huiliu-en.png"><img src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@1402b1c88ad9259650c88a151db9ecbb10db6a4b/assets/huiliu-en.png" width="100%" alt="Codex Huiliu for Windows — switch accounts and track Codex usage"></a>
@@ -8,101 +8,170 @@
 <strong><a href="https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip">Download for Windows x64</a></strong> · <a href="#quick-start">Quick start</a> · <a href="#updates">Updates</a> · <a href="https://github.com/aktansell/codex-huiliu/issues">Report an issue</a>
 </p>
 
-**Codex Huiliu** is a Windows account switcher and quota monitor for Codex. Compare 5-hour and weekly balances, see when limits reset, and choose which account to use next.
+**Codex Huiliu** shows the **5-hour quota** and **weekly quota** for each Codex account. Pick an account yourself or let Huiliu switch when a quota runs out.
 
-Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based login storage. The ZIP includes the .NET 10 runtime.
+Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based login storage. The ZIP includes .NET 10.
 
-**Language** · Starting with build **1.4.0.4**, click **EN** beside the version to use English. Click **中文** to switch back. Huiliu remembers your choice on this PC. Codex stays open.
-
-<p align="center"><a href="assets/dark-en.png"><img src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@95a32fe013b0acbb5a4a368dcec19b14b57ac4a2/assets/dark-en.png" width="652" alt="Huiliu in English with sample accounts and the language button next to the version"></a></p>
-
-Huiliu is an independent third-party project with no affiliation to OpenAI.
+Huiliu is an independent project with no affiliation to OpenAI.
 
 ## Quick start
 
-1. **Launch.** Sign in to Codex first. Extract the Windows ZIP and run `Codex汇流.exe`.
-2. **Add an account.** Select **Add account** and complete sign-in on the official login page. Your original Codex account stays active.
-3. **Switch.** Save your work, choose an account with quota, and click **Switch**. Codex restarts with the selected account. Your local projects and settings stay in place. Cloud history and permissions remain separate.
+1. Sign in to Codex with your usual account.
+2. [Download the Windows ZIP](https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip). Extract it and run the only `.exe` in the folder.
+3. Click **EN** next to the version number to switch to English.
+4. Select **Add account** and sign in through the browser. Your original account stays active.
+5. Select a backup account. **Save your work**, then click **Switch**.
 
-Keep your login files, verification codes and authorization links private.
+Codex restarts with the selected account. Your local projects and settings stay in place. Cloud history and permissions stay separate.
 
-## Updates
+From build **1.4.0.4**, the language button switches between English and Simplified Chinese. Huiliu remembers your choice.
 
-**Upgrading from a build without the version button?** Download the [latest Windows ZIP](https://github.com/aktansell/codex-huiliu/releases/latest) once. Exit the manager and its tray worker. Replace only `Codex汇流.exe` in the original folder. Reopen Huiliu and check your auto-switch preference. You can leave Codex open.
-
-From build **1.4.0.3**, click **1.4 ↓** beside the title to check manually or turn off automatic checks and downloads. Huiliu checks GitHub when the manager opens and periodically while open. After a successful check with no update, the next check is due in 12 hours. The build number can increase within the same release tag.
-
-- Update requests use the system network and send no Huiliu account names, login files or usage records.
-- Huiliu checks the signed release information, downloads a newer package and verifies its size and SHA-256 digest. Click **Install & restart** to install. Closing the dialog leaves the current version in place.
-- Only the running Huiliu executable is replaced. Huiliu keeps a backup and attempts to roll back if the new executable fails its self-test. Codex stays open. Saved accounts, notes, subscription dates, network preferences and local projects are preserved.
-
-[Update dialog](assets/update-en.png) · [Release notes](https://github.com/aktansell/codex-huiliu/releases/tag/v1.4)
+<p align="center"><a href="assets/dark-en.png"><img src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@95a32fe013b0acbb5a4a368dcec19b14b57ac4a2/assets/dark-en.png" width="652" alt="Huiliu in English with sample accounts and the language button next to the version"></a></p>
 
 ## How Huiliu picks an account
 
-The top bar shows the remaining 5-hour quota. The bottom bar shows the remaining weekly quota. The current account stays at the top. With **Available first · 5-hour ↓**, accounts with both balances available come first. The higher 5-hour balance wins, with weekly balance as the tiebreaker.
+The active account stays at the top. Each bar shows the percentage left. The **5-hour quota** appears above the **weekly quota**.
 
-When A runs out, B has 80% left for the 5-hour window and C has 60%. Both have weekly quota, so B wins even though C has more weekly quota.
+Choose **Available first · 5-hour ↓** to put usable accounts first. Both quotas must be above zero. The highest 5-hour quota wins. The weekly quota breaks ties.
 
-![Illustration of an automatic switch from A to B with sample balances](https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@42f0798b1eb16319394c870e4a7dda4d702c032b/assets/switch-14-en.gif)
+| Account | 5-hour quota | Weekly quota | Result |
+| --- | ---: | ---: | --- |
+| A | 0% | 52% | Waiting for a reset |
+| B | **80%** | 12% | **Selected** |
+| C | 60% | 90% | Less 5-hour quota than B |
 
-*Accelerated illustration using sample accounts. The actual pause window is 12 seconds.*
+![Auto-switch from A to B with sample quotas](https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@42f0798b1eb16319394c870e4a7dda4d702c032b/assets/switch-14-en.gif)
+
+*This demo uses sample accounts and runs at a faster speed. You have 12 seconds to pause a real switch.*
 
 ## Automatic switching
 
-**Auto-switch** is off by default. Turn it on and close the manager window to let the tray worker check quotas. Reopening the manager pauses checks. Right-click the tray icon to check its status, pause or turn it off.
+**Auto-switch** is off by default. Turn it on, then **close the Huiliu window**. The tray app starts checking quotas. Reopen the window to pause checks.
 
-- A verified balance below 1% in either window triggers a check. Exactly 1% and unknown balances do not trigger it.
-- The worker ranks accounts as described above regardless of the manual list order. If no backup qualifies, it keeps the current account. Otherwise, you have 12 seconds to pause before Huiliu rechecks the quota, login and running processes.
-- After a successful restart, Huiliu may send “继续” (continue) once when it identifies one unfinished desktop conversation. It checks that the same turn is still eligible. It will not automatically resume a task you canceled.
+| Condition | What happens |
+| --- | --- |
+| Either quota falls below 1% | Huiliu looks for a backup using the rule above. Manual sorting has no effect. |
+| One quota is exactly 1% or unknown | That quota alone cannot trigger a switch. |
+| No backup qualifies | You stay signed in. Huiliu checks again later. |
+| A backup qualifies | A tray alert gives you 12 seconds to pause. Right-click the tray icon to do so. |
+
+Huiliu rechecks both quotas, your login and running processes before switching. After restart, it verifies the new login.
+
+**Will my task resume?** If Huiliu finds exactly one unfinished conversation, it tries to send a single request to continue in Chinese.
+
+A task that hits a quota limit during the check can still resume. Canceling it or starting another task prevents that.
 
 > [!IMPORTANT]
-> Switching accounts restarts Codex and may interrupt work. Automatic continuation can carry conversation context to another account. Enable it only when both accounts may use that context.
+> Switching restarts Codex and may interrupt your work. Resuming a task can share conversation context with another account. Enable this only if both accounts may access that content.
 
 ## Account status
 
-[Light theme](assets/light-en.png) · [Dark theme](assets/dark-en.png) — screenshots use sample accounts.
+[Light theme](assets/light-en.png) · [Dark theme](assets/dark-en.png) · Sample accounts
 
-- **Quota exhausted.** Gray rows show the time until reset. A 5-hour countdown comes before a weekly countdown. If both are empty, the later reset determines when to recheck.
-- **Subscription date passed.** Hover over the date for its source. A service date takes precedence over a manual note, followed by the login record. Check billing to confirm a renewal. When a recorded paid period has passed, the date takes precedence over a simultaneous 401.
-- **Login or network issue.** Follow the row's guidance. An unverified account cannot be selected automatically. Network errors alone do not establish account suspension.
+| Status | What to do |
+| --- | --- |
+| Quota exhausted | Check the countdown in the gray row. If both quotas run out, the later reset applies. |
+| Plus or Pro date passed | Hover over the date to see its source. Check billing to confirm renewal. |
+| Login expired | Follow the prompt to sign in again. |
+| Connection error | Check the network, proxy, certificate or workspace access shown in the row. |
+
+5-hour countdowns appear before weekly countdowns. Earlier resets come first within each group.
+
+Date sources, in order of priority, are the service, your manual entry and the last login record. A past date takes precedence over HTTP 401.
+
+Huiliu only reports a ban or suspension when the service confirms it.
+
+## Updates
+
+From build **1.4.0.3**, click **1.4 ↓** to check for updates. Huiliu compares build numbers even when the release tag stays the same.
+
+1. By default, Huiliu checks GitHub when you open the window. If you are up to date, the next check is due in 12 hours.
+2. Huiliu downloads a newer build and checks the file size and SHA-256 hash.
+3. Click **Install & restart** to install. Close the dialog to keep using your current build.
+
+Only Huiliu restarts. Your accounts, login data, notes, dates and settings stay in place.
+
+Huiliu backs up the old executable first. If the new build fails its startup test, Huiliu tries to restore the backup.
+
+[Update dialog](assets/update-en.png) · [Release notes](https://github.com/aktansell/codex-huiliu/releases/tag/v1.4)
+
+**No version button?** [Download the latest ZIP](https://github.com/aktansell/codex-huiliu/releases/latest). Quit Huiliu and its tray app. Replace only the executable in the original folder, then reopen Huiliu.
+
+You can disable automatic checks and downloads in **Updates**. Update checks use the system connection. They send no account names, login files or quota records to GitHub.
+
+## Settings and troubleshooting
 
 <details>
-<summary><strong>Manage accounts and troubleshoot switching</strong></summary>
+<summary><strong>Manage accounts and the window</strong></summary>
 
-Use the pencil to edit a local label and the trash icon to remove a backup login. Click the subscription date to enter a correction if no date is available from the service. The list menu also lets you sort by either balance in ascending or descending order.
+- Use the pencil to edit a local label. Use the trash icon to remove a saved backup login.
+- Click the subscription date to enter one if the service has no date.
+- With at least two backups, you can sort by either quota in ascending or descending order.
+- Huiliu follows the Codex light or dark theme. Clear **Quit after switching** to keep the window open after a manual switch.
 
-Save your work before switching. Huiliu may force-close remaining processes it identifies as belonging to the Codex desktop instance. Separate CLI or editor sessions can block a switch. If you see **Review**, check the active login and conversation before resetting the switch. Avoid submitting the same task twice.
+</details>
+
+<details>
+<summary><strong>A switch is blocked or the tray shows Review</strong></summary>
+
+Huiliu asks Codex to quit first. It may force-close remaining processes that it can link to that desktop instance.
+
+Separate command-line sessions, editor integrations or unidentified processes can prevent switching. Save your work and close the relevant clients before retrying.
+
+If you see **Review**, check the active login and original conversation. Turn **Auto-switch** off and back on, then confirm the previous result. Avoid submitting the task twice.
 
 </details>
 
 <details>
 <summary><strong>Network and PAC settings</strong></summary>
 
-Open **Auto route**. Choose automatic, system, manual or direct mode and select **Test** to test. Automatic mode checks Windows and PAC settings before using proxy environment variables. System mode honors system routing, including direct access. Manual mode accepts HTTP, HTTPS or SOCKS5 without embedded credentials. Direct mode skips app-level proxies.
+Click the route button, choose a mode, then click **Test** or **Save**.
 
-Sign-in, quota requests and Codex instances launched by Huiliu use the selected route. Previously opened clients, VPNs and upstream routing may affect the exit IP. Update checks use a separate system connection.
+| Mode | How Huiliu connects |
+| --- | --- |
+| Auto | Uses Windows proxy and PAC settings first. If absent, checks `HTTPS_PROXY`, `ALL_PROXY`, then `HTTP_PROXY`. Falls back to a direct connection. |
+| System | Follows Windows rules for each destination, including direct connections. |
+| Manual | Accepts a trusted HTTP, HTTPS or SOCKS5 address and port. Omit credentials. |
+| Direct | Skips application proxies. A VPN can still affect routing. |
+
+Windows evaluates PAC rules for sign-in, ChatGPT and the API separately. Choose a manual route if the results conflict.
+
+Huiliu uses the selected route for browser sign-in, quota checks and Codex instances it launches. Existing clients keep their previous settings.
+
+The test checks connectivity without account credentials. HTTP 401 can occur during this test. A successful check cannot guarantee sign-in or a shared exit IP.
 
 </details>
 
 <details>
-<summary><strong>Local commands</strong></summary>
+<summary><strong>Local PowerShell commands</strong></summary>
 
-Close the manager window first. Run these commands in PowerShell from the app folder. A recommendation does not switch accounts.
+Close the Huiliu window. Run the following in PowerShell. Paste the full path to the extracted Huiliu executable when prompted.
 
 ~~~powershell
-$app = (Get-Item -LiteralPath '.\Codex汇流.exe').FullName
+$app = (Read-Host 'Full path to the Huiliu executable').Trim('"')
 & $app --ai-guide | ConvertFrom-Json | Select-Object -ExpandProperty data
 & $app --recommend | ConvertFrom-Json | Select-Object -ExpandProperty data
 ~~~
 
-The `issues` array reports quota errors and suggested actions. Use `--auto-status` to inspect the worker, `--auto-start` to enable it or `--auto-stop` to disable it. Stop automatic switching before requesting a manual switch from the CLI.
+The guide is in Chinese. Recommendations never switch accounts. See `issues` for quota errors and suggested actions.
+
+| Command | Action |
+| --- | --- |
+| `--auto-status` | Show the current tray status |
+| `--auto-start` | Enable automatic switching |
+| `--auto-stop` | Disable automatic switching |
+
+Save your work and turn off automatic switching before requesting a manual switch from the command line.
 
 </details>
 
+Keep login files, verification codes and authorization links private.
+
 ## Verify the download
 
-Choose **Codex-Huiliu-1.4-Windows.zip**. GitHub's source archives contain only documentation and images. Compare the ZIP's SHA-256 digest with the value below.
+Choose [Codex-Huiliu-1.4-Windows.zip](https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip). GitHub's source archives contain only documentation and images.
+
+Run this command in the download folder. Compare the output with the SHA-256 hash below. If they differ, do not run the executable.
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
