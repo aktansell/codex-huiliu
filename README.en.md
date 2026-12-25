@@ -14,7 +14,7 @@ Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based
 
 Huiliu is an independent project with no affiliation to OpenAI.
 
-**Build 1.4.0.7** checks quotas while the window is open and fixes a delay in recognizing resumed tasks. Click the version number to check for updates.
+**Build 1.4.0.10** fills in missing account details when you open the manager and uses saved quotas for healthy standby accounts. Click the version number to check for updates.
 
 ## Quick start
 
@@ -50,7 +50,20 @@ Choose **Available first · 5-hour ↓** to put usable accounts first. Both quot
 
 **Auto-switch** is off by default. Once enabled, the tray app can check quotas when the manager is **closed or idle for 3 seconds**. It waits for sign-in, edits and manual switches to finish. Controls may be briefly unavailable during a check.
 
-When either quota falls to 5% or less, Huiliu waits 3 seconds between checks. It waits longer if you run out and no backup qualifies. Network and restart times vary.
+### When Huiliu checks quotas
+
+| Account state | Check frequency |
+| --- | --- |
+| New account or missing snapshot | Once to fetch quotas, plan and subscription dates |
+| Healthy standby account | Shows the last verified values. Checks again before switching as needed |
+| Expired subscription, invalid sign-in or incomplete result | Once each time you reopen the manager. Refreshing, sorting or changing languages in the same window does not repeat the check |
+| Quota exhausted | Uses a local countdown and checks again at reset |
+
+With auto-switch enabled, a local usage-limit event from Codex Desktop triggers an online check of the active account. Huiliu also checks once an hour as a fallback. If the listener is unavailable, it checks every 15 to 180 seconds instead. Usage on other devices may only appear after the next check.
+
+Snapshots in `%LOCALAPPDATA%\CodexHuiliu\QuotaSnapshotsV1` contain quota values, dates, plan, status and an account matching digest. They contain no login tokens or chat content.
+
+### When a switch happens
 
 | Condition | What happens |
 | --- | --- |
@@ -183,4 +196,4 @@ Run this command in the download folder. Compare the output with the SHA-256 has
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`54f5b5d0427016ba6890e8956d7266fbbbb8643076ac3a292b2a0ade6efcb2b4`
+`a8fef0dff98cb2e1bb92cdb75c3b4484f09515854e28f50e25b422536564d71e`
