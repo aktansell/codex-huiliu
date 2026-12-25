@@ -40,7 +40,7 @@ The top bar shows the remaining 5-hour quota. The bottom bar shows the remaining
 
 When A runs out, B has 80% left for the 5-hour window and C has 60%. Both have weekly quota, so B wins even though C has more weekly quota.
 
-![Illustration of an automatic switch from A to B with sample balances](https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@b75630586ce6b540dda9638d6c5a08b29903e210/assets/switch-14.gif)
+![Illustration of an automatic switch from A to B with sample balances](https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@42f0798b1eb16319394c870e4a7dda4d702c032b/assets/switch-14-en.gif)
 
 *Accelerated illustration using sample accounts. The actual pause window is 12 seconds.*
 
