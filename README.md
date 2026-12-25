@@ -12,6 +12,8 @@
 
 Windows 10 / 11 x64 · 内置 .NET 10 · 需要官方 Codex 桌面版和文件式登录缓存。汇流是独立开发的第三方工具，与 OpenAI 无隶属关系。
 
+**界面语言**　从构建 **1.4.0.4** 开始，点击版本号旁的 **EN** 切换到英文，点击 **中文** 切回简体中文。汇流会在本机记住选择，无需退出 Codex。
+
 ## 快速开始
 
 1. **解压运行**　先在官方 Codex 桌面版登录常用账号。下载并解压 [Windows 压缩包](https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip)，打开 `Codex汇流.exe`。
@@ -30,7 +32,7 @@ Windows 10 / 11 x64 · 内置 .NET 10 · 需要官方 Codex 桌面版和文件�
 - 有更新时，汇流会验证签名、下载更新包并校验大小和 SHA-256。点击 **安装并重启** 才会安装。关闭提示可继续使用当前版本。
 - 只替换当前运行路径下的汇流主程序。安装前保留旧程序备份，新程序自检失败时尝试回退。账号、登录缓存、备注、订阅日期、线路和其他偏好均保留，Codex 不重启。
 
-<p align="center"><a href="assets/update.png"><img width="452" src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@1402b1c88ad9259650c88a151db9ecbb10db6a4b/assets/update.png" alt="汇流软件更新窗口，可关闭自动下载或手动检查版本"></a></p>
+<p align="center"><a href="assets/update.png"><img width="452" src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@95a32fe013b0acbb5a4a368dcec19b14b57ac4a2/assets/update.png" alt="汇流软件更新窗口，可关闭自动下载或手动检查版本"></a></p>
 
 ## 哪个账号会排在前面？
 
@@ -140,4 +142,4 @@ $app = (Get-Item -LiteralPath '.\Codex汇流.exe').FullName
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`45db4aba7997275743f7b932680346a9c3e26c78dff9e88e3a19c37a2e687a3b`
+`4368f753ba2a68fa134b39a3d34e5c5f5a12dc118ede20e27f8e66697ea12211`
