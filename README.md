@@ -1,9 +1,11 @@
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <a href="https://github.com/aktansell/codex-huiliu/blob/main/assets/overview-14.png"><img src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@b75630586ce6b540dda9638d6c5a08b29903e210/assets/overview-14.png" width="100%" alt="Codex 汇流 1.4 · 多账号额度管理与自动切换"></a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip">下载 Windows x64 版</a></strong>　·　<a href="#快速开始">快速开始</a>　·　<a href="https://github.com/aktansell/codex-huiliu/releases/tag/v1.4">更新记录</a>　·　<a href="https://github.com/aktansell/codex-huiliu/issues">反馈问题</a>
+  <strong><a href="https://github.com/aktansell/codex-huiliu/releases/download/v1.4/Codex-Huiliu-1.4-Windows.zip">下载 Windows x64 版</a></strong>　·　<a href="#快速开始">快速开始</a>　·　<a href="#软件更新">软件更新</a>　·　<a href="https://github.com/aktansell/codex-huiliu/releases/tag/v1.4">更新记录</a>　·　<a href="https://github.com/aktansell/codex-huiliu/issues">反馈问题</a>
 </p>
 
 **Codex 汇流**把多个账号的 **5 小时余量、每周余量和恢复时间** 放在同一个窗口里。你可以手动挑选下一个账号，也可以让汇流在额度耗尽时自动切换。
@@ -17,6 +19,18 @@ Windows 10 / 11 x64 · 内置 .NET 10 · 需要官方 Codex 桌面版和文件�
 3. **选中并切换**　查看两条进度条，选中可用账号。保存工作后点「确定切换」，汇流会退出并重启 Codex，沿用本机项目和设置。
 
 切换后，各账号的云端记录和权限仍相互独立。请勿分享登录文件、验证码、授权链接或整个用户目录。
+
+## 软件更新
+
+**旧版没有更新按钮？** 请先手动下载一次[最新版 Windows 压缩包](https://github.com/aktansell/codex-huiliu/releases/latest)。退出汇流管理窗口和托盘后台，解压后只覆盖原目录里的 **Codex汇流.exe**。重新打开并检查自动切换开关。无需退出 Codex，也不用重新导入账号。
+
+从构建 **1.4.0.3** 开始，点击标题旁的 **1.4 ↓** 可以手动检查，也可以关闭「自动检查并下载新版本」。打开管理窗口时检查 GitHub 正式版，若已是最新，12 小时后再检查。即使版本标签不变，汇流也能通过构建号识别更新。
+
+- 更新检查通过系统网络访问 GitHub，不发送汇流的账号名称、登录文件或额度记录。
+- 有更新时，汇流会验证签名、下载更新包并校验大小和 SHA-256。点击 **安装并重启** 才会安装。关闭提示可继续使用当前版本。
+- 只替换当前运行路径下的汇流主程序。安装前保留旧程序备份，新程序自检失败时尝试回退。账号、登录缓存、备注、订阅日期、线路和其他偏好均保留，Codex 不重启。
+
+<p align="center"><a href="assets/update.png"><img width="452" src="https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@1402b1c88ad9259650c88a151db9ecbb10db6a4b/assets/update.png" alt="汇流软件更新窗口，可关闭自动下载或手动检查版本"></a></p>
 
 ## 哪个账号会排在前面？
 
@@ -36,7 +50,7 @@ Windows 10 / 11 x64 · 内置 .NET 10 · 需要官方 Codex 桌面版和文件�
 
 - **何时切换**　当前账号任一已核实余量低于 1% 时开始查找备用账号。恰好 1% 不触发。读不到额度也不会当成零。
 - **怎样选择**　按上图的可用优先规则选择，独立于列表的手动排序。没有可用账号时保留当前登录，等待复查。
-- **如何续接**　切换前会再次核对额度、登录和进程归属。重启并核验成功后，能确认最近且唯一未完成的桌面对话时，尝试发送一次「继续」。没有任务时只换号。
+- **如何续接**　切换前会再次核对额度、登录和进程归属。重启并核验成功后，能确认最近且唯一未完成的桌面对话时，尝试发送一次「继续」。没有任务时只换号。如果同一轮任务在查询备用账号时因额度耗尽停止，汇流会继续核验。用户取消或出现新任务时不会续接原任务。
 
 > [!IMPORTANT]
 > 自动切换会重启 Codex，可能中断工作。自动续接可能将原对话上下文带到新账号，请只在允许共享这些内容的账号之间启用。
@@ -126,4 +140,4 @@ $app = (Get-Item -LiteralPath '.\Codex汇流.exe').FullName
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`ec09881f0cc4103ed4cf3001dbe91c8258a496fa2a8852888eb9439494751ee7`
+`45db4aba7997275743f7b932680346a9c3e26c78dff9e88e3a19c37a2e687a3b`
