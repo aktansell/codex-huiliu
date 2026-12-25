@@ -14,7 +14,7 @@ Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based
 
 Huiliu is an independent project with no affiliation to OpenAI.
 
-**Build 1.4.0.5** fixes a problem where Codex reported that a chat was open in another app after an automatic switch. Click the version number to check for updates.
+**Build 1.4.0.7** checks quotas while the window is open and fixes a delay in recognizing resumed tasks. Click the version number to check for updates.
 
 ## Quick start
 
@@ -44,18 +44,20 @@ Choose **Available first · 5-hour ↓** to put usable accounts first. Both quot
 
 ![Auto-switch from A to B with sample quotas](https://cdn.jsdelivr.net/gh/aktansell/codex-huiliu@42f0798b1eb16319394c870e4a7dda4d702c032b/assets/switch-14-en.gif)
 
-*This demo uses sample accounts and runs at a faster speed. You have 12 seconds to pause a real switch.*
+*This demo uses sample accounts and runs at a faster speed. You have 3 seconds to pause a real switch.*
 
 ## Automatic switching
 
-**Auto-switch** is off by default. Turn it on, then **close the Huiliu window**. The tray app starts checking quotas. Reopen the window to pause checks.
+**Auto-switch** is off by default. Once enabled, the tray app can check quotas when the manager is **closed or idle for 3 seconds**. It waits for sign-in, edits and manual switches to finish. Controls may be briefly unavailable during a check.
+
+When either quota falls to 5% or less, Huiliu waits 3 seconds between checks. It waits longer if you run out and no backup qualifies. Network and restart times vary.
 
 | Condition | What happens |
 | --- | --- |
 | Either quota falls below 1% | Huiliu looks for a backup using the rule above. Manual sorting has no effect. |
 | One quota is exactly 1% or unknown | That quota alone cannot trigger a switch. |
 | No backup qualifies | You stay signed in. Huiliu checks again later. |
-| A backup qualifies | A tray alert gives you 12 seconds to pause. Right-click the tray icon to do so. |
+| A backup qualifies | A tray alert gives you 3 seconds to pause. Right-click the tray icon to do so. |
 
 Huiliu rechecks both quotas, your login and running processes before switching. After restart, it verifies the new login.
 
@@ -63,7 +65,7 @@ Huiliu rechecks both quotas, your login and running processes before switching. 
 
 - If exactly one task needs to resume, Huiliu tries to queue one request to continue in Chinese before restarting Codex. The desktop app processes the request when it opens the original chat.
 - Canceling a task or starting a different one stops the handoff. Manual switches never send messages.
-- If Huiliu cannot confirm the new turn, it will not send another request. Check the chat and its queue first.
+- Huiliu can recognize a late confirmation and clear the pending record. If the new turn remains unconfirmed, check the chat and its queue. Huiliu will not send another request.
 
 > [!IMPORTANT]
 > Switching restarts Codex and may interrupt your work. Resuming a task can share conversation context with another account. Enable this only if both accounts may access that content.
@@ -181,4 +183,4 @@ Run this command in the download folder. Compare the output with the SHA-256 has
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`4c200ad82b180d42d4b122e272d2d5708ada19c72374cf8260bf519d5fe24530`
+`54f5b5d0427016ba6890e8956d7266fbbbb8643076ac3a292b2a0ade6efcb2b4`
