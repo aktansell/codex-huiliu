@@ -14,6 +14,8 @@ Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based
 
 Huiliu is an independent project with no affiliation to OpenAI.
 
+**Build 1.4.0.5** fixes a problem where Codex reported that a chat was open in another app after an automatic switch. Click the version number to check for updates.
+
 ## Quick start
 
 1. Sign in to Codex with your usual account.
@@ -57,9 +59,11 @@ Choose **Available first · 5-hour ↓** to put usable accounts first. Both quot
 
 Huiliu rechecks both quotas, your login and running processes before switching. After restart, it verifies the new login.
 
-**Will my task resume?** If Huiliu finds exactly one unfinished conversation, it tries to send a single request to continue in Chinese.
+**Will my task resume?**
 
-A task that hits a quota limit during the check can still resume. Canceling it or starting another task prevents that.
+- If exactly one task needs to resume, Huiliu tries to queue one request to continue in Chinese before restarting Codex. The desktop app processes the request when it opens the original chat.
+- Canceling a task or starting a different one stops the handoff. Manual switches never send messages.
+- If Huiliu cannot confirm the new turn, it will not send another request. Check the chat and its queue first.
 
 > [!IMPORTANT]
 > Switching restarts Codex and may interrupt your work. Resuming a task can share conversation context with another account. Enable this only if both accounts may access that content.
@@ -177,4 +181,4 @@ Run this command in the download folder. Compare the output with the SHA-256 has
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`4368f753ba2a68fa134b39a3d34e5c5f5a12dc118ede20e27f8e66697ea12211`
+`4c200ad82b180d42d4b122e272d2d5708ada19c72374cf8260bf519d5fe24530`
