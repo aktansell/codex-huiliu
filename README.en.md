@@ -14,7 +14,7 @@ Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based
 
 Huiliu is an independent project with no affiliation to OpenAI.
 
-**Build 1.4.0.10** fills in missing account details when you open the manager and uses saved quotas for healthy standby accounts. Click the version number to check for updates.
+**Build 1.4.0.12** fixes missed resumes in long chats. Huiliu retries quota checks after a restart. Use the refresh button at the top to check all accounts immediately.
 
 ## Quick start
 
@@ -56,7 +56,8 @@ Choose **Available first · 5-hour ↓** to put usable accounts first. Both quot
 | --- | --- |
 | New account or missing snapshot | Once to fetch quotas, plan and subscription dates |
 | Healthy standby account | Shows the last verified values. Checks again before switching as needed |
-| Expired subscription, invalid sign-in or incomplete result | Once each time you reopen the manager. Refreshing, sorting or changing languages in the same window does not repeat the check |
+| Expired subscription, invalid sign-in or incomplete result | Once each time you reopen the manager. Sorting and language changes do not trigger another check. |
+| Click the refresh button at the top | Check quotas, plans and available subscription dates for every account, including accounts waiting for a reset. |
 | Quota exhausted | Uses a local countdown and checks again at reset |
 
 With auto-switch enabled, a local usage-limit event from Codex Desktop triggers an online check of the active account. Huiliu also checks once an hour as a fallback. If the listener is unavailable, it checks every 15 to 180 seconds instead. Usage on other devices may only appear after the next check.
@@ -78,7 +79,8 @@ Huiliu rechecks both quotas, your login and running processes before switching. 
 
 - If exactly one task needs to resume, Huiliu tries to queue one request to continue in Chinese before restarting Codex. The desktop app processes the request when it opens the original chat.
 - Canceling a task or starting a different one stops the handoff. Manual switches never send messages.
-- Huiliu can recognize a late confirmation and clear the pending record. If the new turn remains unconfirmed, check the chat and its queue. Huiliu will not send another request.
+- Huiliu looks farther back for the start of long tasks. After a restart, it verifies the account and the new turn in the original chat. It retries quota checks if the service is temporarily unavailable.
+- After a verified switch, Huiliu waits about three minutes for the original chat to resume if its history is available. If no new turn is detected, the attempt is archived as unconfirmed. Check the chat and queue. Huiliu will not resend the request. An account mismatch still pauses switching.
 
 > [!IMPORTANT]
 > Switching restarts Codex and may interrupt your work. Resuming a task can share conversation context with another account. Enable this only if both accounts may access that content.
@@ -196,4 +198,4 @@ Run this command in the download folder. Compare the output with the SHA-256 has
 Get-FileHash -Algorithm SHA256 -LiteralPath '.\Codex-Huiliu-1.4-Windows.zip'
 ~~~
 
-`a8fef0dff98cb2e1bb92cdb75c3b4484f09515854e28f50e25b422536564d71e`
+`2375da30198fa68cb6483f4f60eefc1d5e637762956b9ae467eae01e9624f86f`
