@@ -12,8 +12,6 @@
 
 Requires Windows 10 or 11 x64 and the official Codex desktop app with file-based login storage. The ZIP includes .NET 10.
 
-Huiliu is an independent project with no affiliation to OpenAI.
-
 **Build 1.4.0.12** fixes missed resumes in long chats. Huiliu retries quota checks after a restart. Use the refresh button at the top to check all accounts immediately.
 
 ## Quick start
